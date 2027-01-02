@@ -8,19 +8,24 @@ import { useNavigate } from "react-router-dom";
 const Login = () => {
   const [emailId, setEmailId] = useState("dummy_6@gmail.com");
   const [password, setPassword] = useState("123Sdada@1");
-  const user = useSelector(store=>store.user)
-  const disptach = useDispatch()
-  const navigate = useNavigate()
+  const [error, setError] = useState("");
+  const user = useSelector((store) => store.user);
+  const disptach = useDispatch();
+  const navigate = useNavigate();
   const handleLogin = async () => {
     try {
-      let res = await axios.post(BASE_URL +  "/login", {
-        emailId,
-        password,
-      },{withCredentials:true});
-      // console.log(res.data?.data);
-      disptach(addUser(res.data?.data))
-      navigate('/')
+      let res = await axios.post(
+        BASE_URL + "/login",
+        {
+          emailId,
+          password,
+        },
+        { withCredentials: true },
+      );
+      disptach(addUser(res.data?.data));
+      navigate("/");
     } catch (error) {
+      setError(error?.response?.data || "Something went wrong!");
       console.log(error);
     }
   };
@@ -46,7 +51,7 @@ const Login = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-
+        <p className="text-red-500">{error}</p>
         <button className="btn btn-neutral mt-4" onClick={handleLogin}>
           Login
         </button>

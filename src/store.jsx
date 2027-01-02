@@ -1,6 +1,6 @@
-import { configureStore } from '@reduxjs/toolkit'
-import userReducer from './utils/reducers/userSlice'
-
+import { configureStore } from "@reduxjs/toolkit";
+import userReducer from "./utils/reducers/userSlice";
+import feedReducer from "./utils/reducers/feedSlice";
 export const store = configureStore({
-  reducer: {user:userReducer}
-})
+  reducer: { user: userReducer, feed: feedReducer },
+});
